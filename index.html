@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>snow_party</title>
+<link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +29,9 @@
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
   nav.solid{background:rgba(247,249,251,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--slate);box-shadow:0 1px 0 var(--line)}
   nav.solid .pill.glass{background:var(--slate);border-color:var(--slate)}
-  .logo{font-family:Unbounded;font-weight:800;font-size:18px}
+  .logo{display:block;width:52px;height:52px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 6px 20px rgba(13,17,23,.25);transition:transform .3s}
+  .logo:hover{transform:rotate(-8deg) scale(1.06)}
+  .logo img{width:100%;height:100%;display:block;transform:scale(1.05)}
   .links{display:flex;gap:32px;font-size:14px;font-weight:500}
   .links a{opacity:.9}.links a:hover{opacity:1}
 
@@ -161,7 +164,8 @@
   footer{background:var(--night);color:var(--mist);padding:90px 0 40px;overflow:hidden}
   footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;font-size:14px;line-height:2}
   footer h5{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);margin-bottom:12px}
-  .wordmark{font-family:Unbounded;font-weight:800;font-size:clamp(60px,15vw,240px);letter-spacing:-.03em;color:#fff;line-height:.9;margin-top:80px;white-space:nowrap;opacity:.95}
+  .wordmark{display:block;width:100%;height:auto;margin-top:80px;overflow:visible}
+  .wordmark text{font-family:Unbounded;font-weight:800;fill:#fff;opacity:.95}
   .copy-line{display:flex;justify-content:space-between;font-size:12px;color:#6b7a8b;margin-top:30px}
 
   @media (max-width:900px){
@@ -180,7 +184,7 @@
 <body>
 
 <nav id="nav"><div class="wrap">
-  <a class="logo" href="#top">snow_party</a>
+  <a class="logo" href="#top" aria-label="snow_party — на головну"><img src="assets/logo.png" alt="snow_party"></a>
   <div class="links"><a href="#trips">Заїзди</a><a href="#incl">Що входить</a><a href="#video">Відео</a><a href="#blog">Новини</a><a href="#book">Контакти</a></div>
   <a class="pill glass" href="#book">Забронювати</a>
 </div></nav>
@@ -302,7 +306,7 @@
     <div><h5>Інфо</h5>Що взяти з собою<br>Умови повернення<br>FAQ</div>
     <div><h5>Соцмережі</h5><a href="https://www.instagram.com/snow_party/" target="_blank">Instagram</a><br><a href="https://www.threads.com/@snow_party" target="_blank">Threads</a><br>Telegram</div>
   </div>
-  <div class="wordmark">snow_party</div>
+  <svg class="wordmark" viewBox="0 0 1000 175" role="img" aria-label="snow_party"><text x="0" y="128" font-size="150" textLength="1000" lengthAdjust="spacingAndGlyphs">snow_party</text></svg>
   <div class="copy-line"><span>© 2027 snow_party</span><span>Зроблено з любов'ю до гір</span></div>
 </div></footer>
 
