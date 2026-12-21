@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>snow_party</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--night:#0d1117;--ink:#131c27;--slate:#1c2a3a;--denim:#4f6e8e;--steel:#7f9bb8;--mist:#c9d6e2;--frost:#eef3f8;--paper:#f7f9fb;--glow:#ffe7b0;--line:rgba(28,42,58,.12)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);font-family:Inter,system-ui,sans-serif;color:var(--slate);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+  .h-display{font-family:Unbounded;font-weight:800;letter-spacing:-.01em;line-height:1.05;text-transform:uppercase}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--denim);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .eyebrow:before{content:"";width:32px;height:1px;background:currentColor}
+  .pill{padding:13px 22px;border-radius:999px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s}
+  .pill:hover{transform:translateY(-2px)}
+  .pill.white{background:#fff;color:var(--slate)}
+  .pill.dark{background:var(--slate);color:#fff}
+  .pill.glass{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff}
+  .pill.line{background:transparent;border:1px solid var(--line);color:var(--slate)}
+
+  /* ---------- nav ---------- */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,color .3s,box-shadow .3s;color:#fff}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+  nav.solid{background:rgba(247,249,251,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--slate);box-shadow:0 1px 0 var(--line)}
+  nav.solid .pill.glass{background:var(--slate);border-color:var(--slate)}
+  .logo{font-family:Unbounded;font-weight:800;font-size:18px}
+  .links{display:flex;gap:32px;font-size:14px;font-weight:500}
+  .links a{opacity:.9}.links a:hover{opacity:1}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#cfdbe6;color:#fff}
+  .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hero .vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(13,17,23,.55),rgba(13,17,23,.12) 45%,transparent 70%),linear-gradient(0deg,rgba(13,17,23,.35),transparent 30%)}
+  .hero .copy{position:absolute;left:0;right:0;bottom:13vh;z-index:3}
+  .hero .kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+  .hero .kicker:before{content:"";width:36px;height:1px;background:#fff}
+  .hero h1{font-size:clamp(48px,7.2vw,128px);text-shadow:0 6px 40px rgba(13,17,23,.25)}
+  .hero h1 .thin{display:block;font-weight:400;text-transform:none;font-size:.3em;line-height:1.3;margin-top:.5em;letter-spacing:0}
+  .hero .lead{margin:26px 0 30px;font-size:18px;line-height:1.5;max-width:470px}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .next{position:absolute;right:48px;bottom:13vh;z-index:3;width:300px;padding:22px;border-radius:22px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 60px rgba(28,42,58,.25)}
+  .next small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+  .next h3{font-family:Unbounded;font-weight:600;font-size:22px;margin:10px 0 4px}
+  .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.25);margin:16px 0 8px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#fff,var(--glow))}
+  .seats{display:flex;justify-content:space-between;font-size:12px;opacity:.9}
+
+  /* ---------- stats strip ---------- */
+  .stats{border-bottom:1px solid var(--line)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:38px 0;border-right:1px solid var(--line);padding-left:28px}
+  .stat:first-child{padding-left:0}.stat:last-child{border-right:0}
+  .stat b{font-family:Unbounded;font-weight:600;font-size:40px;display:block;letter-spacing:-.02em}
+  .stat span{font-size:14px;color:#5b6b7c}
+
+  section.block{padding:120px 0}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:48px}
+  .head h2{font-size:clamp(34px,4vw,58px)}
+  .head p{max-width:380px;color:#5b6b7c;line-height:1.6}
+
+  /* ---------- trips ---------- */
+  .filters{display:flex;gap:8px;margin-bottom:28px}
+  .filters button{font:600 13px Inter;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--slate);cursor:pointer}
+  .filters button.on{background:var(--slate);color:#fff;border-color:var(--slate)}
+  .trips{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;grid-auto-flow:dense}
+  .trips .trip:not(.wide) .img{height:200px}
+  .trips .trip:not(.wide) h3{font-size:19px}
+  .trips .trip:not(.wide) .body{padding:20px}
+  .trip{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 20px 50px -30px rgba(28,42,58,.35);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+  .trip:hover{transform:translateY(-6px);box-shadow:0 1px 0 var(--line),0 40px 60px -30px rgba(28,42,58,.45)}
+  .trip .img{height:230px;background-size:cover;background-position:center;position:relative;background-color:var(--mist)}
+  .trip .badge{position:absolute;top:16px;left:16px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px)}
+  .trip .badge.hot{background:var(--slate);color:#fff}
+  .trip .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .trip .when{font-size:13px;color:var(--denim);font-weight:600}
+  .trip h3{font-family:Unbounded;font-weight:600;font-size:21px}
+  .trip ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+  .trip li{font-size:12px;padding:5px 10px;border-radius:999px;background:var(--frost)}
+  .trip .tbar{height:5px;border-radius:5px;background:var(--frost);overflow:hidden;margin-top:14px}
+  .trip .tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--denim),var(--steel))}
+  .trip .tseats{font-size:12px;color:#5b6b7c;margin-top:6px}
+  .trip .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:20px}
+  .trip .price{font-family:Unbounded;font-weight:600;font-size:20px}
+  .trip .price small{font-family:Inter;font-weight:500;font-size:12px;color:#5b6b7c;display:block}
+  .trip.wide{grid-column:1/-1;flex-direction:row}
+  .trip.wide .img{height:auto;flex:1.5;min-height:400px}
+  .trip.wide .body{flex:1;padding:40px}
+  .trip.wide h3{font-size:34px}
+  .trip.wide .foot{padding-top:28px}
+
+  /* ---------- included ---------- */
+  .incl{background:var(--frost)}
+  .incl-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+  .incl-item{padding:34px 30px 40px 0;border-bottom:1px solid var(--line)}
+  .incl-item:not(:nth-child(3n)){border-right:1px solid var(--line);margin-right:0}
+  .incl-item:nth-child(3n+2),.incl-item:nth-child(3n){padding-left:30px}
+  .incl-item .n{font-family:Unbounded;font-size:13px;color:var(--denim)}
+  .incl-item h4{font-family:Unbounded;font-weight:600;font-size:20px;margin:18px 0 10px}
+  .incl-item p{color:#5b6b7c;line-height:1.6;font-size:15px}
+
+  /* ---------- video ---------- */
+  .dark{background:var(--night);color:var(--frost)}
+  .dark .eyebrow{color:var(--steel)}
+  .dark .head p{color:#8a99aa}
+  .reels{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .reel{aspect-ratio:9/16;border-radius:20px;background-size:cover;background-position:center;position:relative;overflow:hidden;cursor:pointer}
+  .reel:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,17,23,.75),transparent 55%)}
+  .reel .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(10px);z-index:2;transition:transform .3s}
+  .reel .play:before{content:"";position:absolute;left:23px;top:19px;border-left:15px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+  .reel:hover .play{transform:scale(1.12)}
+  .reel .cap{position:absolute;left:16px;right:16px;bottom:16px;z-index:2}
+  .reel .cap b{font-family:Unbounded;font-weight:600;font-size:15px;display:block}
+  .reel .cap span{font-size:12px;opacity:.75}
+
+  /* ---------- blog ---------- */
+  .posts{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:22px}
+  .post .img{border-radius:20px;background-size:cover;background-position:center;aspect-ratio:4/3;margin-bottom:18px;background-color:var(--mist)}
+  .post:first-child .img{aspect-ratio:16/11}
+  .post .meta{font-size:12px;color:var(--denim);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  .post h3{font-family:Unbounded;font-weight:600;font-size:19px;line-height:1.3;margin:10px 0 8px}
+  .post:first-child h3{font-size:24px}
+  .post p{color:#5b6b7c;line-height:1.6;font-size:15px}
+
+  /* ---------- booking ---------- */
+  .book{position:relative;overflow:hidden;background:var(--slate);color:#fff}
+  .book .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.35}
+  .book .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--slate) 20%,rgba(28,42,58,.4))}
+  .book .wrap{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+  .book h2{font-size:clamp(34px,4vw,56px)}
+  .book .eyebrow{color:var(--glow)}
+  .book p.side{margin-top:20px;line-height:1.7;color:var(--mist);max-width:420px}
+  .contacts{margin-top:34px;display:flex;flex-direction:column;gap:12px;font-size:15px}
+  .contacts a{display:flex;gap:12px;align-items:center}
+  .contacts a span{font-size:12px;color:var(--steel);width:90px;text-transform:uppercase;letter-spacing:.12em}
+  form{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:28px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  form .full{grid-column:1/-1}
+  label{display:flex;flex-direction:column;gap:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mist);font-weight:600}
+  input,select,textarea{font:500 15px Inter;color:#fff;background:rgba(13,17,23,.25);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 16px;outline:none;text-transform:none;letter-spacing:0}
+  input::placeholder,textarea::placeholder{color:rgba(255,255,255,.45)}
+  input:focus,select:focus,textarea:focus{border-color:#fff}
+  select option{color:var(--slate)}
+  .seg{display:flex;gap:8px}
+  .seg input{display:none}
+  .seg label{flex:1;text-align:center;padding:13px 8px;border-radius:14px;border:1px solid rgba(255,255,255,.22);cursor:pointer;color:#fff;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600}
+  .seg input:checked+label{background:#fff;color:var(--slate);border-color:#fff}
+  .stepper{display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:6px;background:rgba(13,17,23,.25)}
+  .stepper button{width:38px;height:38px;border-radius:10px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer}
+  .stepper b{font-size:16px}
+  form .submit{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:16px}
+  form .submit small{color:var(--mist);font-size:12px;line-height:1.5;max-width:260px}
+  .done{display:none;grid-column:1/-1;text-align:center;padding:40px 10px}
+  .done h3{font-family:Unbounded;font-weight:600;font-size:26px;margin-bottom:10px}
+  form.sent>*:not(.done){display:none}form.sent .done{display:block}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--night);color:var(--mist);padding:90px 0 40px;overflow:hidden}
+  footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;font-size:14px;line-height:2}
+  footer h5{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);margin-bottom:12px}
+  .wordmark{font-family:Unbounded;font-weight:800;font-size:clamp(60px,15vw,240px);letter-spacing:-.03em;color:#fff;line-height:.9;margin-top:80px;white-space:nowrap;opacity:.95}
+  .copy-line{display:flex;justify-content:space-between;font-size:12px;color:#6b7a8b;margin-top:30px}
+
+  @media (max-width:900px){
+    .wrap{padding:0 20px}.links{display:none}.next{display:none}
+    .trips .trip:not(.wide) .img{height:230px}
+    .stats .wrap,.trips,.incl-grid,.reels,.posts,.book .wrap,footer .cols{grid-template-columns:1fr}
+    .trip.wide{grid-column:auto;flex-direction:column}.trip.wide .img{min-height:230px}
+    .reels{grid-template-columns:repeat(2,1fr)}
+    .stat{border-right:0;padding-left:0;border-bottom:1px solid var(--line)}
+    .head{flex-direction:column;align-items:flex-start}
+    form{grid-template-columns:1fr}
+    .incl-item{border-right:0!important;padding-left:0!important}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top">snow_party</a>
+  <div class="links"><a href="#trips">Заїзди</a><a href="#incl">Що входить</a><a href="#video">Відео</a><a href="#blog">Новини</a><a href="#book">Контакти</a></div>
+  <a class="pill glass" href="#book">Забронювати</a>
+</div></nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <canvas id="c"></canvas>
+  <div class="vignette"></div>
+  <div class="copy"><div class="wrap">
+    <div class="kicker">Драгобрат · Доломіти · сезон 2027</div>
+    <h1 class="h-display">Над<br>хмарами<span class="thin">легендарні заїзди snow_party</span></h1>
+    <p class="lead">Сноуборд і лижі вдень, тусовка ввечері. Збираємо своїх і їдемо туди, де сонце вище хмар.</p>
+    <div class="ctas"><a class="pill white" href="#trips">Обрати заїзд →</a><a class="pill glass" href="#video">Відео з минулого сезону</a></div>
+  </div></div>
+  <aside class="next">
+    <small>Найближчий заїзд</small>
+    <h3>Драгобрат #1</h3>
+    <div style="font-size:14px;opacity:.9">24 — 28 січня · 4 ночі · трансфер з Києва</div>
+    <div class="bar"><i style="width:78%"></i></div>
+    <div class="seats"><span>заброньовано 28 з 36</span><span>8 місць</span></div>
+  </aside>
+</header>
+
+<!-- ================= STATS ================= -->
+<div class="stats"><div class="wrap">
+  <div class="stat"><b>15.5K</b><span>підписників в Instagram</span></div>
+  <div class="stat"><b>9</b><span>заїздів за 2 сезони</span></div>
+  <div class="stat"><b>300+</b><span>людей вже з нами</span></div>
+  <div class="stat"><b>2</b><span>країни: Україна та Італія</span></div>
+</div></div>
+
+<!-- ================= TRIPS ================= -->
+<section class="block" id="trips"><div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow">Сезон 2027</div><h2 class="h-display">Заїзди</h2></div>
+    <p>Обирай дати, бронюй місце передоплатою, решту беремо на себе: дорога, житло, інструктори і вечірки.</p>
+  </div>
+  <div class="filters">
+    <button class="on" data-f="all">Усі</button><button data-f="ua">Драгобрат</button><button data-f="it">Закордон</button>
+  </div>
+  <div class="trips" id="tripsGrid"></div>
+</div></section>
+
+<!-- ================= INCLUDED ================= -->
+<section class="block incl" id="incl"><div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow">Що входить</div><h2 class="h-display">Ти просто<br>приїжджаєш</h2></div>
+    <p>Один платіж — і жодних «а як доїхати» та «де жити». Все продумано людьми, які їздять туди щороку.</p>
+  </div>
+  <div class="incl-grid">
+    <div class="incl-item"><div class="n">01</div><h4>Трансфер</h4><p>Комфортний автобус з Києва та Львова прямо до підйомників і назад.</p></div>
+    <div class="incl-item"><div class="n">02</div><h4>Проживання</h4><p>Шале на схилі в 2–4-місних номерах. Виходиш з дверей — і вже на трасі.</p></div>
+    <div class="incl-item"><div class="n">03</div><h4>Інструктори</h4><p>Для новачків — перші дні з інструктором по сноуборду чи лижах. Для досвідчених — фрірайд.</p></div>
+    <div class="incl-item"><div class="n">04</div><h4>Вечірки</h4><p>Тематичні пати щовечора, DJ, баня і чан під зорями. Те, за що нас і називають легендарними.</p></div>
+    <div class="incl-item"><div class="n">05</div><h4>Фото і відео</h4><p>Наш оператор знімає весь заїзд. Після поїздки — відеозвіт і фото з тобою.</p></div>
+    <div class="incl-item"><div class="n">06</div><h4>Прокат і мерч</h4><p>Знижка на прокат спорядження та фірмова балаклава snow_party кожному учаснику.</p></div>
+  </div>
+</div></section>
+
+<!-- ================= VIDEO ================= -->
+<section class="block dark" id="video"><div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow">Відеозвіти</div><h2 class="h-display">Як це було</h2></div>
+    <p>Кожен заїзд — окреме кіно. Подивись, щоб зрозуміти, куди ти їдеш.</p>
+  </div>
+  <div class="reels" id="reels"></div>
+</div></section>
+
+<!-- ================= BLOG ================= -->
+<section class="block" id="blog"><div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow">Новини і блог</div><h2 class="h-display">З гір</h2></div>
+    <a class="pill line" href="#">Усі статті →</a>
+  </div>
+  <div class="posts" id="posts"></div>
+</div></section>
+
+<!-- ================= BOOKING ================= -->
+<section class="block book" id="book">
+  <div class="bg" id="bookBg"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Заявка</div>
+      <h2 class="h-display">Бронюй<br>своє місце</h2>
+      <p class="side">Залиш заявку — ми напишемо в Telegram протягом години, розкажемо деталі та надішлемо реквізити для передоплати. Місце фіксується після передоплати.</p>
+      <div class="contacts">
+        <a href="https://www.instagram.com/snow_party/" target="_blank"><span>Instagram</span>@snow_party</a>
+        <a href="#"><span>Telegram</span>@snow_party_ua</a>
+        <a href="#"><span>Телефон</span>+380 •• ••• •• ••</a>
+      </div>
+    </div>
+    <form id="form">
+      <label class="full">Заїзд<select id="tripSel"></select></label>
+      <label>Ім'я<input required placeholder="Як до тебе звертатись"></label>
+      <label>Telegram або телефон<input required placeholder="@nickname"></label>
+      <label class="full">Я катаюсь на
+        <div class="seg">
+          <input type="radio" name="r" id="r1" checked><label for="r1">Сноуборд</label>
+          <input type="radio" name="r" id="r2"><label for="r2">Лижі</label>
+          <input type="radio" name="r" id="r3"><label for="r3">Хочу навчитись</label>
+        </div>
+      </label>
+      <label>Скільки людей
+        <div class="stepper"><button type="button" data-d="-1">−</button><b id="cnt">1</b><button type="button" data-d="1">+</button></div>
+      </label>
+      <label>Потрібен прокат<select><option>Ні, маю своє</option><option>Так, повний комплект</option><option>Тільки дошка / лижі</option></select></label>
+      <label class="full">Коментар<textarea rows="3" placeholder="Їдемо компанією, хочемо жити разом…"></textarea></label>
+      <div class="submit"><small>Натискаючи кнопку, ти погоджуєшся на обробку даних для зв'язку щодо заїзду.</small><button class="pill white" type="submit">Надіслати заявку →</button></div>
+      <div class="done"><h3>Заявку отримали!</h3><p style="color:var(--mist)">Напишемо тобі в Telegram найближчим часом. До зустрічі в горах.</p></div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h5>snow_party</h5>Легендарні заїзди в Карпати та Альпи з 2025 року. Сноуборд, лижі, сонце і своя тусовка.</div>
+    <div><h5>Заїзди</h5>Драгобрат<br>Доломіти<br>Корпоративи</div>
+    <div><h5>Інфо</h5>Що взяти з собою<br>Умови повернення<br>FAQ</div>
+    <div><h5>Соцмережі</h5><a href="https://www.instagram.com/snow_party/" target="_blank">Instagram</a><br><a href="https://www.threads.com/@snow_party" target="_blank">Threads</a><br>Telegram</div>
+  </div>
+  <div class="wordmark">snow_party</div>
+  <div class="copy-line"><span>© 2027 snow_party</span><span>Зроблено з любов'ю до гір</span></div>
+</div></footer>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+/* ================= DATA (тестові дані) ================= */
+const TRIPS=[
+  {id:'d1',reg:'ua',title:'Драгобрат #1',when:'24 — 28 січня',nights:4,price:'8 900 ₴',sold:28,total:36,tags:['Трансфер','Шале','Пати'],badge:'Найближчий',hot:true,shot:0},
+  {id:'d2',reg:'ua',title:'Драгобрат #2',when:'31 січня — 4 лютого',nights:4,price:'8 900 ₴',sold:19,total:36,tags:['Трансфер','Шале','Інструктор'],shot:1},
+  {id:'dolo',reg:'it',title:'Доломіти · Італія',when:'14 — 21 лютого',nights:7,price:'1 190 €',sold:11,total:20,tags:['Переліт','Готель','Ski pass Dolomiti Superski','Апре-скі'],badge:'Новий напрямок',wide:true,shot:2},
+  {id:'d3',reg:'ua',title:'Драгобрат #3',when:'7 — 11 лютого',nights:4,price:'9 400 ₴',sold:33,total:36,tags:['Трансфер','Шале','Пати'],badge:'Майже sold out',hot:true,shot:3},
+  {id:'d4',reg:'ua',title:'Драгобрат #4',when:'28 лютого — 4 березня',nights:4,price:'8 500 ₴',sold:6,total:36,tags:['Трансфер','Весняний сніг'],shot:4},
+];
+const REELS=[['1 заїзд 2026','02:14'],['2 заїзд 2026','01:48'],['3 заїзд 2026','02:31'],['Тур в Італію','03:05'],['4 заїзд 2025','01:57']];
+const POSTS=[
+  ['Анонс','Відкриваємо сезон 2027: дати всіх заїздів і новий тур у Доломіти','Розповідаємо, що змінилось у цьому сезоні, як працює бронювання і чому Доломіти.'],
+  ['Гайд','Що взяти з собою на Драгобрат: чекліст','Від термобілизни до павербанку — повний список.'],
+  ['Мерч','Нові балаклави snow_party вже в наявності','Три кольори, лімітована партія.'],
+];
+
+/* ================= 3D SCENE ================= */
+const canvas=document.getElementById('c'),hero=document.getElementById('top');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(new THREE.Color('#cfdbe6'),0.0021);
+const camera=new THREE.PerspectiveCamera(52,1,0.5,3000);
+const sunDir=new THREE.Vector3(0.42,0.2,-1).normalize();
+
+function hash(x,y){let h=(Math.imul(x,374761393)+Math.imul(y,668265263))|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967296}
+function noise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+  const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function fbm(x,y,o=6){let s=0,a=.5,f=1;for(let i=0;i<o;i++){s+=a*noise(x*f,y*f);f*=2.03;a*=.5}return s}
+function ridged(x,y,o=6){let s=0,a=.5,f=1;for(let i=0;i<o;i++){let n=1-Math.abs(noise(x*f+31,y*f+17)*2-1);s+=a*n*n;f*=2.07;a*=.5}return s}
+const smooth=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const bump=(x,z,cx,cz,r,h)=>h*Math.exp(-((x-cx)**2+(z-cz)**2)/(2*r*r));
+function height(x,z){
+  let h=Math.pow(fbm(x*.0032+7,z*.0032),2.0)*150+Math.pow(ridged(x*.0055,z*.0055),2.2)*95-30;
+  h+=bump(x,z,180,-420,140,120)+bump(x,z,-260,-520,170,95)+bump(x,z,-40,-700,220,80);
+  const f=smooth(40,190,z);const field=38+fbm(x*.018,z*.018,5)*9+(z-40)*.07+Math.abs(x)*.035;
+  return h*(1-f)+field*f;
+}
+const sky=new THREE.Mesh(new THREE.SphereGeometry(2000,48,24),new THREE.ShaderMaterial({
+  side:THREE.BackSide,depthWrite:false,uniforms:{sunDir:{value:sunDir}},
+  vertexShader:`varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform vec3 sunDir;varying vec3 vD;void main(){float h=clamp(vD.y,0.,1.);
+    vec3 c=mix(vec3(.812,.859,.902),vec3(.22,.33,.46),pow(h,.55));float s=max(dot(normalize(vD),sunDir),0.);
+    c+=vec3(1.,.93,.78)*pow(s,10.)*.12+vec3(1.,.97,.9)*pow(s,120.)*.35+vec3(1.)*pow(s,1500.)*1.6;gl_FragColor=vec4(c,1.);}`
+}));scene.add(sky);
+const SIZE=1800,SEG=360,geo=new THREE.PlaneGeometry(SIZE,SIZE,SEG,SEG);geo.rotateX(-Math.PI/2);
+const pos=geo.attributes.position;for(let i=0;i<pos.count;i++)pos.setY(i,height(pos.getX(i),pos.getZ(i)));
+geo.computeVertexNormals();
+const nrm=geo.attributes.normal,cols=new Float32Array(pos.count*3),snow=new THREE.Color('#f6f9fc'),snowShade=new THREE.Color('#dbe5ef'),rock=new THREE.Color('#4d6176'),tmp=new THREE.Color();
+for(let i=0;i<pos.count;i++){const ny=nrm.getY(i),s=smooth(.58,.82,ny+noise(pos.getX(i)*.08,pos.getZ(i)*.08)*.12);
+  tmp.copy(rock).lerp(snowShade,s).lerp(snow,smooth(.8,.97,ny)*s);if(pos.getY(i)<5)tmp.lerp(rock,.15);cols.set([tmp.r,tmp.g,tmp.b],i*3)}
+geo.setAttribute('color',new THREE.BufferAttribute(cols,3));
+scene.add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92})));
+const sun=new THREE.DirectionalLight('#fff1d8',2.6);sun.position.copy(sunDir).multiplyScalar(500);scene.add(sun);
+scene.add(new THREE.HemisphereLight('#c3d6ea','#3d4f63',1.05));
+function softTex(size,stops,blobs=0){const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d');
+  const draw=(x,y,r,a)=>{const gr=g.createRadialGradient(x,y,0,x,y,r);stops.forEach(([o,col])=>gr.addColorStop(o,col.replace('A',a)));g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+  if(!blobs)draw(size/2,size/2,size/2,1);else for(let i=0;i<blobs;i++){const a=Math.random()*6.28,d=Math.random()*size*.22;draw(size/2+Math.cos(a)*d,size/2+Math.sin(a)*d*.6,size*(.18+Math.random()*.2),.35)}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const cloudMat=new THREE.SpriteMaterial({map:softTex(256,[[0,'rgba(255,255,255,A)'],[.6,'rgba(250,252,255,0.15)'],[1,'rgba(255,255,255,0)']],14),transparent:true,depthWrite:false,opacity:.85});
+const clouds=[];for(let i=0;i<900&&clouds.length<520;i++){const x=(Math.random()-.5)*1400,z=-750+Math.random()*820;if(height(x,z)>42)continue;
+  const s=new THREE.Sprite(cloudMat),k=70+Math.random()*120;s.scale.set(k*1.8,k*.55,1);s.position.set(x,24+Math.random()*10,z);s.userData.v=.6+Math.random()*1.2;scene.add(s);clouds.push(s)}
+const sunSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex(256,[[0,'rgba(255,255,255,A)'],[.08,'rgba(255,250,235,0.7)'],[.3,'rgba(255,236,190,0.08)'],[1,'rgba(255,236,190,0)']]),blending:THREE.AdditiveBlending,depthWrite:false,fog:false,transparent:true}));
+sunSprite.scale.set(260,260,1);scene.add(sunSprite);
+const N=2600,sp=new Float32Array(N*3);for(let i=0;i<N;i++)sp.set([(Math.random()-.5)*160,Math.random()*70,(Math.random()-.5)*160],i*3);
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const flakes=new THREE.Points(sg,new THREE.PointsMaterial({map:softTex(32,[[0,'rgba(255,255,255,A)'],[1,'rgba(255,255,255,0)']]),size:.55,transparent:true,depthWrite:false,opacity:.9,fog:false}));scene.add(flakes);
+
+function place(px,pz,lift,lx,ly,lz){camera.position.set(px,height(px,pz)+lift,pz);camera.lookAt(lx,ly,lz);sky.position.copy(camera.position);sunSprite.position.copy(camera.position).addScaledVector(sunDir,1200)}
+
+/* ---- render stills from the same world for card images ---- */
+const VIEWS=[[0,175,6,60,40,-400],[-180,60,40,120,50,-500],[140,-120,90,180,90,-460],[-60,170,14,-300,30,-300],[260,140,30,-100,30,-500],[-300,20,70,0,60,-600],[60,-40,60,-260,70,-520],[0,240,30,200,40,-300]];
+function stills(w,h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();flakes.visible=false;
+  const out=VIEWS.map(v=>{place(...v);renderer.render(scene,camera);return renderer.domElement.toDataURL('image/jpeg',.86)});flakes.visible=true;return out}
+const IMG=stills(900,600),TALL=stills(450,800);
+
+/* ---- hero loop ---- */
+function resize(){const w=hero.clientWidth,h=hero.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+resize();addEventListener('resize',resize);
+const base=new THREE.Vector3(0,height(0,175)+6,175);let mx=0,my=0,tx=0,ty=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+const clock=new THREE.Clock();
+function frame(){requestAnimationFrame(frame);if(scrollY>innerHeight)return;
+  const t=clock.getElapsedTime();mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+  camera.position.set(base.x+Math.sin(t*.07)*10+mx*14,base.y+Math.sin(t*.11)*1.2-my*5,base.z-Math.sin(t*.05)*8);
+  camera.lookAt(mx*90+40,base.y-14-my*20,-400);sky.position.copy(camera.position);sunSprite.position.copy(camera.position).addScaledVector(sunDir,1200);
+  for(const c of clouds){c.position.x+=c.userData.v*.03;if(c.position.x>720)c.position.x=-720}
+  const p=sg.attributes.position;for(let i=0;i<N;i++){let y=p.getY(i)-.045-(i%7)*.006,x=p.getX(i)+Math.sin(t+i)*.01+.02;if(y<0){y=70;x=(Math.random()-.5)*160}p.setY(i,y);p.setX(i,x)}
+  p.needsUpdate=true;flakes.position.set(camera.position.x,camera.position.y-35,camera.position.z-40);
+  renderer.render(scene,camera)}
+frame();
+
+/* ================= UI ================= */
+const grid=document.getElementById('tripsGrid');
+const plural=(n,a,b,c)=>{const m10=n%10,m100=n%100;return m10===1&&m100!==11?a:m10>=2&&m10<=4&&(m100<12||m100>14)?b:c};
+function renderTrips(f){grid.innerHTML=TRIPS.filter(t=>f==='all'||t.reg===f).sort((a,b)=>(b.wide?1:0)-(a.wide?1:0)).map(t=>{const left=t.total-t.sold;return `
+  <article class="trip${t.wide?' wide':''}">
+    <div class="img" style="background-image:url(${IMG[t.shot]})">${t.badge?`<span class="badge${t.hot?' hot':''}">${t.badge}</span>`:''}</div>
+    <div class="body">
+      <div class="when">${t.when} · ${t.nights} ${plural(t.nights,'ніч','ночі','ночей')}</div><h3>${t.title}</h3>
+      ${t.wide?'<p style="color:#5b6b7c;line-height:1.6;margin-top:8px">Тиждень на найкрасивішому лижному курорті Європи: 1200 км трас, італійська кухня і вечірки snow_party на висоті 2000 м.</p>':''}
+      <ul>${t.tags.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <div class="tbar"><i style="width:${t.sold/t.total*100}%"></i></div>
+      <div class="tseats">Залишилось ${left} ${plural(left,'місце','місця','місць')} з ${t.total}</div>
+      <div class="foot"><div class="price"><small>від</small>${t.price}</div><a class="pill dark" href="#book" data-trip="${t.id}">Бронювати</a></div>
+    </div></article>`}).join('')}
+renderTrips('all');
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderTrips(b.dataset.f)});
+grid.addEventListener('click',e=>{const a=e.target.closest('[data-trip]');if(a)document.getElementById('tripSel').value=a.dataset.trip});
+
+document.getElementById('reels').innerHTML=REELS.map((r,i)=>`<div class="reel" style="background-image:url(${TALL[(i+3)%TALL.length]})"><div class="play"></div><div class="cap"><b>${r[0]}</b><span>${r[1]}</span></div></div>`).join('');
+document.getElementById('posts').innerHTML=POSTS.map((p,i)=>`<article class="post"><div class="img" style="background-image:url(${IMG[5+i]||IMG[i]})"></div><div class="meta">${p[0]} · ${['18 грудня','12 грудня','2 грудня'][i]}</div><h3>${p[1]}</h3><p>${p[2]}</p></article>`).join('');
+document.getElementById('bookBg').style.backgroundImage=`url(${IMG[1]})`;
+
+document.getElementById('tripSel').innerHTML=TRIPS.map(t=>`<option value="${t.id}">${t.title} · ${t.when}</option>`).join('');
+let cnt=1;document.querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{cnt=Math.max(1,Math.min(12,cnt+ +b.dataset.d));document.getElementById('cnt').textContent=cnt});
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();e.target.classList.add('sent')});
+
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>innerHeight-90));
+</script>
+</body>
+</html>
